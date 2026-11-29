@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#222">
+<div id="a" style="display:grid;grid-template-columns:640px 640px;width:1280px"></div>
+<div id="b" style="display:grid;grid-template-columns:640px 640px;width:1280px"></div>
+<script type="module">
+import { CAT, ANGLES } from '../js/catalog.js'
+import { initView, drawPlacement } from '../js/view.js'
+initView()
+const load = (u) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = u })
+const sp = {}
+for (const n of ['stand', 'shadow', 'face', 'crawl', 'hand', 'hang']) sp[n] = await load(`../assets/sp_${n}.png`)
+const stage = location.hash === '#1' ? 1 : 2
+for (let c = 0; c < 4; c++) for (let a = 0; a < 3; a++) {
+  const cv = document.createElement('canvas'); cv.width = 640; cv.height = 360
+  const g = cv.getContext('2d')
+  g.drawImage(await load(`../assets/c${c + 1}${ANGLES[a]}.jpg`), 0, 0, 640, 360)
+  CAT[c][a].forEach((pl, i) => { drawPlacement(g, 640, 360, pl, stage, 6, sp); g.fillStyle = '#ff0'; g.font = '12px sans-serif'; g.fillText(i, pl.x * 640, Math.min(350, Math.max(12, pl.y * 360))) })
+  g.fillStyle = '#0ff'; g.fillText(`c${c + 1}${ANGLES[a]} stage ${stage}`, 560, 350)
+  document.getElementById(c < 2 ? 'a' : 'b').appendChild(cv)
+}
+document.title = 'ready'
+</script>
