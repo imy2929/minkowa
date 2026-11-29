@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>第四監視室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Shippori+Mincho+B1:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<script src="https://cdn.palcade.ai/sdk/v2.5/palcade.js"></script>
+</head>
+<body>
+<div id="stage">
+  <header id="hud" class="hidden">
+    <div class="hud-left"><span id="hudOrg"></span><b id="hudPhase"></b></div>
+    <div id="hudTimer">00:00</div>
+    <div class="hud-right">
+      <div class="cor"><span id="corLabel"></span><div class="bar"><i id="corBar"></i></div><b id="corVal">0</b></div>
+      <div class="cnt"><span id="sealedLabel"></span><b id="sealedVal">0</b></div>
+      <div class="cnt bad"><span id="missedLabel"></span><b id="missedVal">0</b></div>
+    </div>
+  </header>
+  <div class="tools">
+    <select id="langSel" aria-label="Language"><option value="ja">日本語</option><option value="en">English</option></select>
+    <button id="muteBtn" class="tool" type="button"></button>
+    <button id="menuBtn" class="tool" type="button"></button>
+  </div>
+
+  <div id="wall">
+    <div id="grid">
+      <div class="mon" data-cam="0"><canvas></canvas><div class="who"></div><i class="led"></i></div>
+      <div class="mon" data-cam="1"><canvas></canvas><div class="who"></div><i class="led"></i></div>
+      <div class="mon" data-cam="2"><canvas></canvas><div class="who"></div><i class="led"></i></div>
+      <div class="mon" data-cam="3"><canvas></canvas><div class="who"></div><i class="led"></i></div>
+    </div>
+  </div>
+
+  <div id="desk">
+    <div class="seat" data-seat="0"><img class="micimg" src="assets/mic.png" alt=""><div class="plate"><div class="meter"><i></i></div><b class="nm"></b><span class="tag"></span></div></div>
+    <div class="seat" data-seat="1"><img class="micimg" src="assets/mic.png" alt=""><div class="plate"><div class="meter"><i></i></div><b class="nm"></b><span class="tag"></span></div></div>
+    <div id="btnWrap">
+      <button id="redBtn" type="button" aria-label="report"><img src="assets/button.png" alt=""></button>
+      <div id="btnHint"></div>
+    </div>
+    <div class="seat right" data-seat="2"><img class="micimg" src="assets/mic.png" alt=""><div class="plate"><div class="meter"><i></i></div><b class="nm"></b><span class="tag"></span></div></div>
+    <div class="seat right" data-seat="3"><img class="micimg" src="assets/mic.png" alt=""><div class="plate"><div class="meter"><i></i></div><b class="nm"></b><span class="tag"></span></div></div>
+  </div>
+
+  <div id="feed"></div>
+  <div id="banner" class="hidden"></div>
+  <div id="subs" class="hidden"><b id="subWho"></b><span id="subText"></span></div>
+  <div id="chorus"></div>
+  <div id="black" class="hidden"></div>
+  <div id="scare" class="hidden"></div>
+  <div id="note" class="hidden"></div>
+
+  <section id="title" class="overlay">
+    <div class="title-box">
+      <p class="org" id="tOrg"></p>
+      <h1 id="tTitle"></h1>
+      <p class="tag" id="tTag"></p>
+      <p class="how" id="tHow"></p>
+      <button id="enterBtn" class="primary" type="button" disabled></button>
+      <p class="warn" id="tWarn"></p>
+    </div>
+  </section>
+
+  <section id="lobby" class="overlay hidden">
+    <div class="panel">
+      <h2 id="lTitle"></h2>
+      <ul id="lSeats"></ul>
+      <div id="consent">
+        <h3 id="cTitle"></h3>
+        <p id="cBody"></p>
+        <div class="row"><button id="cAllow" class="primary" type="button"></button><button id="cDeny" class="ghost" type="button"></button></div>
+      </div>
+      <p id="lStatus"></p>
+      <p id="lNote" class="dim"></p>
+      <button id="startBtn" class="primary hidden" type="button"></button>
+    </div>
+  </section>
+
+  <section id="review" class="overlay soft hidden">
+    <div class="panel wide">
+      <h2 id="rvTitle"></h2>
+      <p id="rvCount"></p>
+      <div id="rvList"></div>
+    </div>
+  </section>
+
+  <section id="result" class="overlay hidden">
+    <div class="panel wide">
+      <p class="org" id="rsOrg"></p>
+      <h2 id="rsTitle"></h2>
+      <div class="grade"><span id="rsGradeLabel"></span><b id="rsGrade">-</b></div>
+      <dl id="rsStats"></dl>
+      <div id="rsLines"></div>
+      <div class="row" id="rsBtns"><button id="againBtn" class="primary hidden" type="button"></button><button id="exitBtn" class="ghost hidden" type="button"></button></div>
+    </div>
+  </section>
+
+  <section id="menu" class="overlay soft hidden">
+    <div class="panel">
+      <h2 id="mTitle"></h2>
+      <ol><li id="mHow1"></li><li id="mHow2"></li><li id="mHow3"></li></ol>
+      <p id="mNote" class="dim"></p>
+      <button id="menuClose" class="ghost" type="button"></button>
+    </div>
+  </section>
+</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
